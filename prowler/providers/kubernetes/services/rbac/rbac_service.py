@@ -65,7 +65,7 @@ class Rbac(KubernetesService):
                             "namespace": getattr(subject, "namespace", None),
                             "metadata": getattr(subject, "metadata", None),
                         }
-                        for subject in binding.subjects
+                        for subject in (binding.subjects or [])
                     ],
                     "roleRef": {
                         "kind": binding.role_ref.kind,
